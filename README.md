@@ -1,5 +1,7 @@
 # Dhikr Counter — عدّاد التسبيح والأذكار
 
+**🌐 Live: https://ettouktio.github.io/dhikr-counter/** · **📦 Repo: https://github.com/ettouktio/dhikr-counter**
+
 > *أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ*
 > “Verily, in the remembrance of Allah do hearts find rest.” — Qur'an 13:28
 
@@ -52,6 +54,10 @@ npm run preview    # serve the production build
 ```
 
 Requires Node 18+.
+
+Every push to `main` auto-deploys to GitHub Pages via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+(<https://ettouktio.github.io/dhikr-counter/>).
 
 ## Browser extension — إضافة المتصفح
 
