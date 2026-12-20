@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Dhikr Floating Counter — عدّاد عائم",
+  "version": "1.0.0",
+  "description": "A draggable floating dhikr counter that floats over any website — YouTube, Google, and everywhere you browse.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Dhikr Floating Counter",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "toggle-float": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Show or hide the floating dhikr counter on this page"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

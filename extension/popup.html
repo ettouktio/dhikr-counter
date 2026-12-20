@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 260px; margin: 0; padding: 16px; background: #101611; color: #edf3ee;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+  h1 { font-size: 1rem; margin: 0 0 2px; }
+  .ar { font-family: Georgia, serif; color: #7fc79b; font-size: 1.15rem; margin: 0 0 10px; }
+  p { font-size: .82rem; line-height: 1.55; color: #a9bcae; margin: 8px 0; }
+  button { width: 100%; padding: 10px; border: 0; border-radius: 12px; background: #7fc79b;
+    color: #102018; font-weight: 700; font-size: .9rem; cursor: pointer; }
+  button:hover { filter: brightness(1.08); }
+  .count { text-align: center; font-size: .85rem; color: #edf3ee; }
+  .count strong { font-size: 1.3rem; color: #7fc79b; }
+  kbd { background: rgba(255,255,255,.12); border-radius: 5px; padding: 1px 6px; font-size: .75rem; }
+</style>
+</head>
+<body>
+  <h1>Dhikr Floating Counter</h1>
+  <p class="ar" lang="ar">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+  <p>The counter floats over <b>this page</b> — YouTube, Google, anywhere.
+     Drag it by its top bar. Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></p>
+  <button type="button" id="toggle">Show / hide on this page</button>
+  <p class="count">Saved counts are shared across all sites.<br>
+     <span id="info">Open any page to start counting.</span></p>
+  <script src="popup.js"></script>
+</body>
+</html>
