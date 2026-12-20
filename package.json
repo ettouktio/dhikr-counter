@@ -2,6 +2,7 @@
   "name": "dhikr-counter",
   "private": true,
   "version": "1.0.0",
+  "homepage": "https://ettouktio.github.io/dhikr-counter/",
   "description": "A calm dhikr counter with Arabic voice-over, floating counter, desktop pop-out window and a browser extension — عدّاد أذكار مع قراءة صوتية وعدّاد عائم",
   "type": "module",
   "scripts": {
