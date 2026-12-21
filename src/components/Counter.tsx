@@ -334,11 +334,16 @@ export default function Counter({
             <label className="range-row">
               Voice speed · <span lang="ar">سرعة القراءة</span>
               <input type="range" min={0.5} max={2} step={0.1} value={voiceRate}
-                aria-label="Voice speed from 0.5 to 2 times"
+                aria-label="Voice speed from 0.5 to 2 times, saved for this dhikr"
                 aria-valuetext={`${voiceRate.toFixed(1)} times`}
                 onChange={(e) => onVoiceRateChange(Number(e.target.value))} />
               <span>{voiceRate.toFixed(1)}×</span>
             </label>
+          )}
+          {voice && (
+            <p className="muted tiny" lang="ar" dir="rtl">
+              السرعة محفوظة لكل ذكر على حدة — تُستدعى عند اختياره.
+            </p>
           )}
           <label className="range-row">
             Arabic text size

@@ -40,8 +40,12 @@ export default function App() {
   const [sound, setSound] = usePersistedState("sound", true);
   const [haptics, setHaptics] = usePersistedState("haptics", true);
   const [voice, setVoice] = usePersistedState("voice", false);
-  const [voiceRate, setVoiceRate] = usePersistedState("voiceRate", 1,
+  // Default speed for dhikr that don't have their own saved speed yet.
+  const [defaultVoiceRate] = usePersistedState("voiceRate", 1,
     (v) => isNum(v) && v >= 0.5 && v <= 2);
+  // Per-dhikr voice speed: each dhikr remembers its own rate.
+  const [voiceRatesById, setVoiceRatesById] = usePersistedState<Record<string, number>>("voiceRates", {},
+    (v) => typeof v === "object" && v !== null && !Array.isArray(v));
   const [lifetime, setLifetime] = usePersistedState("lifetime", 0, isNum);
   const [rounds, setRounds] = usePersistedState("rounds", 0, isNum);
   const [history, setHistory] = usePersistedState<HistoryEntry[]>("history", [], Array.isArray);
@@ -61,6 +65,8 @@ export default function App() {
 
   const dhikr = dhikrById(selectedId);
   const count = countsById[selectedId] ?? 0;
+  // The speed in effect for the currently selected dhikr.
+  const voiceRate = voiceRatesById[selectedId] ?? defaultVoiceRate;
 
   const handleVoiceChange = useCallback((on: boolean) => {
     setVoice(on);
@@ -68,9 +74,16 @@ export default function App() {
   }, [setVoice]);
 
   const handleVoiceRateChange = useCallback((r: number) => {
-    setVoiceRate(Math.min(2, Math.max(0.5, Math.round(r * 10) / 10)));
+    const clamped = Math.min(2, Math.max(0.5, Math.round(r * 10) / 10));
+    // Save the speed for this dhikr only — every dhikr keeps its own.
+    setVoiceRatesById((prev) => ({ ...prev, [selectedId]: clamped }));
     stopSpeech(); // next count speaks at the new rate
-  }, [setVoiceRate]);
+  }, [selectedId, setVoiceRatesById]);
+
+  // Stop any recitation when switching to another dhikr.
+  useEffect(() => {
+    stopSpeech();
+  }, [selectedId]);
 
   const increment = useCallback(() => {
     setLifetime((n) => n + 1);

@@ -26,7 +26,8 @@ extension** that floats over any website (YouTube, Google, …).
 - **Automatic counter** — play/pause with an interval slider from
   **0.4s to 10s**, presets, and auto-stop when the target is reached.
 - **Voice-over (Arabic TTS)** — every count reads the dhikr aloud with a
-  **0.5×–2× speed** slider, in the main counter, the floating counter,
+  **0.5×–2× speed** slider that is **saved per dhikr** (each dhikr
+  remembers its own speed), in the main counter, the floating counter,
   the desktop pop-out, and the browser extension.
 - **Floating counter (in-page)** — draggable anywhere on the page,
   minimizable to a pill, position remembered, works in manual & auto mode.
@@ -77,8 +78,8 @@ dhikr in Arabic (`ar-SA`, system voices via the Web Speech API) and the
 speed slider (0.5×–2×) applies everywhere. No audio files, no network.
 
 فعّل **القراءة الصوتية** من إعدادات العدّاد أو من أي نافذة عائمة؛
-ينطق كل ذكر بالعربية عبر أصوات النظام مع شريط سرعة 0.5×–2×، بلا ملفات
-صوتية وبلا إنترنت.
+ينطق كل ذكر بالعربية عبر أصوات النظام مع شريط سرعة 0.5×–2×
+**محفوظ لكل ذكر على حدة**، بلا ملفات صوتية وبلا إنترنت.
 
 ## Project structure — بنية المشروع
 

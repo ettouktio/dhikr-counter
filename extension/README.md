@@ -25,7 +25,8 @@ YouTube, Google, lectures, news — and stays there while you browse.
 - Pick any dhikr from the dropdown (Taj al-Dhikr, Hawqala, Salawat
   al-Ibrahimiyyah, Salat al-Fatih, Ayat al-Kursi…) and a target (3–500 or open).
 - **Voice · صوت** reads every dhikr aloud (Arabic text-to-speech) with a
-  **0.5–2× speed** slider — same voice-over as the web app.
+  **0.5–2× speed** slider — the speed is **saved for each dhikr**
+  individually, same as the web app.
 - **− / ＋** minimizes to a pill; **✕** hides it. Bring it back with the
   keyboard shortcut **Alt+Shift+D** or the toolbar icon button
   (*Show / hide on this page*).

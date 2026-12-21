@@ -53,6 +53,7 @@
     sound: false,
     voice: false,
     voiceRate: 1,
+    voiceRates: {},
     opacity: 96
   };
   var state = Object.assign({}, DEFAULTS);
@@ -178,6 +179,13 @@
   function stopSpeech() {
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* unsupported */ }
   }
+  // Voice speed saved for the current dhikr; falls back to the default rate.
+  function currentVoiceRate() {
+    var r = state.voiceRates && state.voiceRates[state.dhikrId];
+    if (typeof r === "number" && r >= 0.5 && r <= 2) return r;
+    var d = Number(state.voiceRate);
+    return d >= 0.5 && d <= 2 ? d : 1;
+  }
   function speak(text) {
     if (!state.voice) return;
     try {
@@ -189,7 +197,7 @@
       for (var i = 0; i < voices.length; i++) {
         if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) { u.voice = voices[i]; break; }
       }
-      u.rate = Math.min(2, Math.max(0.5, Number(state.voiceRate) || 1));
+      u.rate = currentVoiceRate();
       u.pitch = 1;
       window.speechSynthesis.speak(u);
     } catch (e) { /* speech unavailable — counting continues silently */ }
@@ -267,8 +275,8 @@
     if (el.intervalVal) el.intervalVal.textContent = Number(state.intervalSec).toFixed(1) + "s";
     if (el.voiceRange) {
       el.voiceRange.closest(".vrow").style.display = state.voice ? "" : "none";
-      el.voiceRange.value = String(state.voiceRate || 1);
-      if (el.voiceVal) el.voiceVal.textContent = Number(state.voiceRate || 1).toFixed(1) + "×";
+      el.voiceRange.value = String(currentVoiceRate());
+      if (el.voiceVal) el.voiceVal.textContent = currentVoiceRate().toFixed(1) + "×";
     }
     if (el.voiceIn) el.voiceIn.checked = !!state.voice;
   }
@@ -359,10 +367,10 @@
 
     var vrow = document.createElement("div");
     vrow.className = "row vrow";
-    vrow.innerHTML = '<span>voice</span><input type="range" min="0.5" max="2" step="0.1" aria-label="Voice speed 0.5 to 2 times"><span class="vval"></span>';
+    vrow.innerHTML = '<span title="Speed is saved for each dhikr · السرعة محفوظة لكل ذكر">voice</span><input type="range" min="0.5" max="2" step="0.1" aria-label="Voice speed 0.5 to 2 times, saved for this dhikr"><span class="vval"></span>';
     body.appendChild(vrow);
     el.voiceRange = vrow.querySelector("input");
-    el.voiceRange.value = String(state.voiceRate || 1);
+    el.voiceRange.value = String(currentVoiceRate());
     el.voiceVal = vrow.querySelector(".vval");
 
     var trow = document.createElement("div");
@@ -447,7 +455,9 @@
       save(); render();
     });
     el.voiceRange.addEventListener("input", function () {
-      state.voiceRate = Math.min(2, Math.max(0.5, Math.round(parseFloat(el.voiceRange.value) * 10) / 10));
+      // Save the speed for this dhikr only — every dhikr keeps its own.
+      state.voiceRates = state.voiceRates || {};
+      state.voiceRates[state.dhikrId] = Math.min(2, Math.max(0.5, Math.round(parseFloat(el.voiceRange.value) * 10) / 10));
       stopSpeech(); // next dhikr speaks at the new speed
       save(); render();
     });
@@ -491,6 +501,11 @@
         state = Object.assign({}, DEFAULTS, saved);
         if (typeof state.intervalSec !== "number" || state.intervalSec < 0.4 || state.intervalSec > 10) state.intervalSec = 2;
         if (typeof state.voiceRate !== "number" || state.voiceRate < 0.5 || state.voiceRate > 2) state.voiceRate = 1;
+        if (!state.voiceRates || typeof state.voiceRates !== "object" || Array.isArray(state.voiceRates)) state.voiceRates = {};
+        Object.keys(state.voiceRates).forEach(function (k) {
+          var r = state.voiceRates[k];
+          if (typeof r !== "number" || r < 0.5 || r > 2) delete state.voiceRates[k];
+        });
         if (!state.counts || typeof state.counts !== "object") state.counts = {};
       }
       build();
