@@ -142,6 +142,9 @@
     .row select { width: auto; flex: 1; }
     .checks { display: flex; gap: 14px; font-size: .8rem; color: #9fb3a5; }
     .checks label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+    .vnotice { font-size: .74rem; line-height: 1.55; color: #9fb3a5; background: rgba(255,255,255,0.05);
+      border: 1px dashed rgba(255,255,255,0.22); border-radius: 10px; padding: 7px 9px; }
+    .vnotice span[lang="ar"] { display: block; margin-top: 2px; }
     .fc.min { width: auto; border-radius: 999px; }
     .mini { display: flex; align-items: center; gap: 8px; padding: 2px 10px 9px 12px; }
     .mini-count { background: transparent; border: 0; color: #edf3ee; cursor: pointer;
@@ -178,6 +181,16 @@
 
   function stopSpeech() {
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* unsupported */ }
+  }
+  // True when the OS provides at least one Arabic text-to-speech voice.
+  function hasArabicVoice() {
+    try {
+      var voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar") === 0) return true;
+      }
+    } catch (e) { /* unsupported */ }
+    return false;
   }
   // Voice speed saved for the current dhikr; falls back to the default rate.
   function currentVoiceRate() {
@@ -279,6 +292,7 @@
       if (el.voiceVal) el.voiceVal.textContent = currentVoiceRate().toFixed(1) + "×";
     }
     if (el.voiceIn) el.voiceIn.checked = !!state.voice;
+    if (el.vnotice) el.vnotice.hidden = !(state.voice && !hasArabicVoice());
   }
 
   function build() {
@@ -400,6 +414,22 @@
     el.soundIn.checked = !!state.sound;
     el.voiceIn = checks.querySelector(".vce");
     el.voiceIn.checked = !!state.voice;
+
+    var vnotice = document.createElement("div");
+    vnotice.className = "vnotice";
+    vnotice.setAttribute("role", "status");
+    vnotice.hidden = true;
+    vnotice.innerHTML =
+      "No Arabic voice installed — voice-over is silent. " +
+      '<span lang="ar" dir="rtl">لا يوجد صوت عربي — القراءة صامتة.</span>';
+    body.appendChild(vnotice);
+    el.vnotice = vnotice;
+    // Chrome loads system voices asynchronously — re-check when they arrive.
+    try {
+      if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
+        window.speechSynthesis.addEventListener("voiceschanged", render);
+      }
+    } catch (e) { /* unsupported */ }
 
     var mini = document.createElement("div");
     mini.className = "mini";

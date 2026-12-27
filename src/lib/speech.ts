@@ -2,6 +2,8 @@
  *  Picks an Arabic voice when the OS provides one; otherwise falls back to
  *  the default voice with an Arabic language tag. */
 
+import { useEffect, useState } from "react";
+
 export function stopSpeech() {
   try {
     window.speechSynthesis?.cancel();
@@ -19,6 +21,37 @@ function pickArabicVoice(): SpeechSynthesisVoice | null {
   } catch {
     return null;
   }
+}
+
+/** True when the device provides at least one Arabic TTS voice. */
+export function hasArabicVoice(): boolean {
+  return pickArabicVoice() !== null;
+}
+
+/** React state for Arabic voice availability. Chrome loads voices
+ *  asynchronously, so this re-checks on `voiceschanged` too. */
+export function useArabicVoiceAvailable(): boolean {
+  const [available, setAvailable] = useState<boolean>(() => hasArabicVoice());
+
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const update = () => setAvailable(hasArabicVoice());
+    update();
+    synth.addEventListener?.("voiceschanged", update);
+    // Chrome sometimes fires voiceschanged before we subscribe; poll briefly.
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      update();
+      if (available || ++tries >= 20) window.clearInterval(timer);
+    }, 500);
+    return () => {
+      synth.removeEventListener?.("voiceschanged", update);
+      window.clearInterval(timer);
+    };
+  }, [available]);
+
+  return available;
 }
 
 /** Speak the dhikr aloud. Cancels any utterance still playing (rapid auto

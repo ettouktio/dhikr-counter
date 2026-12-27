@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { DHIKRS, type Dhikr } from "../data/dhikrs";
 import type { CounterMode } from "./Counter";
 import { playTick, usePersistedState, vibrate } from "../lib/persist";
+import { VoiceNotice } from "./VoiceNotice";
 
 interface Props {
   dhikr: Dhikr;
@@ -185,6 +186,7 @@ export default function PipCounter({
           <span>0.5–2×</span>
         </label>
       )}
+      {voice && <VoiceNotice />}
     </div>
   );
 }

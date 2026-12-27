@@ -324,6 +324,14 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .float-voice-speed { flex: 1; display: flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .float-voice-speed input { flex: 1; min-width: 0; accent-color: var(--accent); }
 
+/* "No Arabic voice installed" notice next to voice-over controls */
+.voice-notice {
+  margin: 4px 0 0; padding: 8px 10px; font-size: .78rem; line-height: 1.55;
+  color: var(--muted); background: var(--paper-2);
+  border: 1px dashed var(--line); border-radius: 10px;
+}
+.voice-notice span[lang="ar"] { display: block; margin-top: 3px; }
+
 @media (max-width: 820px) {
   .controls-grid { grid-template-columns: 1fr; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }

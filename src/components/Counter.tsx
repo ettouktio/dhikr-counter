@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dhikr } from "../data/dhikrs";
 import { categoryById } from "../data/dhikrs";
 import { copyText, playTick, vibrate } from "../lib/persist";
+import { VoiceNotice } from "./VoiceNotice";
 
 const PRESETS = [3, 7, 33, 100, 500, 1000];
 const INTERVAL_PRESETS = [0.5, 1, 2, 3, 5, 10];
@@ -345,6 +346,7 @@ export default function Counter({
               السرعة محفوظة لكل ذكر على حدة — تُستدعى عند اختياره.
             </p>
           )}
+          {voice && <VoiceNotice />}
           <label className="range-row">
             Arabic text size
             <input type="range" min={22} max={52} step={2} value={fontSize}

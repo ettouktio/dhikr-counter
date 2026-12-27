@@ -77,9 +77,16 @@ counter, the pop-out window, or the extension. Each count speaks the
 dhikr in Arabic (`ar-SA`, system voices via the Web Speech API) and the
 speed slider (0.5×–2×) applies everywhere. No audio files, no network.
 
+Requires an **Arabic system voice** (e.g. Windows: Settings › Time &
+language › Language & region › Arabic › Speech). If none is installed,
+the app shows a bilingual notice instead of failing silently.
+
 فعّل **القراءة الصوتية** من إعدادات العدّاد أو من أي نافذة عائمة؛
 ينطق كل ذكر بالعربية عبر أصوات النظام مع شريط سرعة 0.5×–2×
 **محفوظ لكل ذكر على حدة**، بلا ملفات صوتية وبلا إنترنت.
+
+يتطلب **صوتًا عربيًا مثبّتًا على النظام**؛ وإن لم يكن مثبّتًا تظهر
+إشعار ثنائي اللغة بدل الصمت الكامل.
 
 ## Project structure — بنية المشروع
 

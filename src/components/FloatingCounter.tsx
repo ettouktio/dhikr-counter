@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import type { Dhikr } from "../data/dhikrs";
 import type { CounterMode } from "./Counter";
 import { playTick, usePersistedState, vibrate } from "../lib/persist";
+import { VoiceNotice } from "./VoiceNotice";
 
 interface Pos { x: number; y: number }
 
@@ -208,6 +209,7 @@ export default function FloatingCounter({
               </label>
             )}
           </div>
+          {voice && <VoiceNotice short />}
         </>
       )}
     </div>
