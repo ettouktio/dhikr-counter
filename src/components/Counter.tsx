@@ -329,7 +329,7 @@ export default function Counter({
           </label>
           <label className="check-row">
             <input type="checkbox" checked={voice} onChange={(e) => onVoiceChange(e.target.checked)} />
-            Voice-over <span lang="ar">قراءة صوتية للذكر</span>
+            <span className="nb">Voice-over</span> <span lang="ar">قراءة صوتية للذكر</span>
           </label>
           {voice && (
             <label className="range-row">
