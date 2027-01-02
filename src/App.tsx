@@ -54,6 +54,7 @@ export default function App() {
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [focusMode, setFocusMode] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [mode, setMode] = usePersistedState<CounterMode>("mode", "manual",
     (v) => v === "manual" || v === "auto");
   const [playing, setPlaying] = useState(false);
@@ -233,6 +234,34 @@ export default function App() {
 
   const clearHistory = () => setHistory([]);
 
+  // Smooth in-page navigation for the section menu (respects reduced motion).
+  const scrollToId = useCallback((id: string, before?: () => void) => {
+    before?.();
+    setMenuOpen(false);
+    requestAnimationFrame(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  }, []);
+
+  // Close the mobile section menu on outside click or Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      const t = e.target;
+      if (!(t instanceof Element) || !t.closest(".site-nav")) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   const todayCount = useMemo(() => {
     const day = new Date().toDateString();
     return history
@@ -247,7 +276,47 @@ export default function App() {
       style={{ "--dhikr-size": `${fontSize}px` } as CSSProperties}
     >
       {!focusMode && (
-        <header className="app-header">
+        <>
+          <nav className={`site-nav${menuOpen ? " open" : ""}`} aria-label="Page sections">
+            <div className="nav-inner">
+              <ul className="nav-list" id="nav-menu">
+                <li>
+                  <a href="#counter" onClick={(e) => { e.preventDefault(); scrollToId("counter"); }}>
+                    Counter · <span lang="ar">العدّاد</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#progress" onClick={(e) => { e.preventDefault(); scrollToId("progress"); }}>
+                    Progress · <span lang="ar">تقدّمك</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#progress" onClick={(e) => {
+                    e.preventDefault();
+                    scrollToId("progress", () => setShowHistory(true));
+                  }}>
+                    History · <span lang="ar">السجل</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#library" onClick={(e) => { e.preventDefault(); scrollToId("library"); }}>
+                    Library · <span lang="ar">المكتبة</span>
+                  </a>
+                </li>
+              </ul>
+              <button
+                type="button"
+                className="nav-toggle"
+                aria-expanded={menuOpen}
+                aria-controls="nav-menu"
+                onClick={() => setMenuOpen((o) => !o)}
+              >
+                <span className="bars" aria-hidden="true"><i /><i /><i /></span>
+                Menu · <span lang="ar">القائمة</span>
+              </button>
+            </div>
+          </nav>
+          <header className="app-header">
           <div className="brand">
             <p className="brand-ar" lang="ar">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
             <p className="brand-sub">“Verily, in the remembrance of Allah do hearts find rest.” — Qur'an 13:28</p>
@@ -286,7 +355,8 @@ export default function App() {
               <p className="pip-msg" role="status">{pipMsg}</p>
             )}
           </div>
-        </header>
+          </header>
+        </>
       )}
 
       <main className="main">
@@ -324,7 +394,7 @@ export default function App() {
 
         {!focusMode && (
           <>
-            <section className="stats-card" aria-label="Your progress">
+            <section id="progress" className="stats-card" aria-label="Your progress">
               <div className="stats-row">
                 <div><strong>{lifetime.toLocaleString()}</strong><span>total counted</span></div>
                 <div><strong>{rounds.toLocaleString()}</strong><span>targets completed</span></div>

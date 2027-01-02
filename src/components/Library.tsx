@@ -29,7 +29,7 @@ export default function Library({
     id === "all" ? DHIKRS.length : DHIKRS.filter((d) => d.category === id).length;
 
   return (
-    <section className="library" aria-label="Dhikr library">
+    <section id="library" className="library" aria-label="Dhikr library">
       <div className="library-head">
         <h2>Dhikr Library <span lang="ar" className="section-ar">مكتبة الأذكار</span></h2>
         <p className="muted">
