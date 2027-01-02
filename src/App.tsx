@@ -85,6 +85,13 @@ export default function App() {
     stopSpeech();
   }, [selectedId]);
 
+  // Keep the browser chrome (theme-color) and the page behind the app in step with the theme.
+  useEffect(() => {
+    const bg = theme === "dark" ? "#101511" : theme === "sepia" ? "#efe6d0" : "#f6f4ee";
+    document.documentElement.style.backgroundColor = bg;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
+  }, [theme]);
+
   const increment = useCallback(() => {
     setLifetime((n) => n + 1);
     setCountsById((prev) => ({
@@ -218,7 +225,8 @@ export default function App() {
     setTarget(d.recommended);
     setFocusMode(false);
     requestAnimationFrame(() => {
-      document.getElementById("counter")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("counter")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       document.getElementById("counter-tap")?.focus({ preventScroll: true });
     });
   }, [setSelectedId, setTarget]);
